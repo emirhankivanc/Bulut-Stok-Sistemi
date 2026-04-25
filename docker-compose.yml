@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  web_app:
+    build: .
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db_stok
+    networks:
+      - stok_net
+
+  db_stok:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: stok_db
+      POSTGRES_PASSWORD: 123
+    volumes:
+      - db_verileri:/var/lib/postgresql/data
+    networks:
+      - stok_net
+
+networks:
+  stok_net:
+    driver: bridge
+
+volumes:
+  db_verileri:
